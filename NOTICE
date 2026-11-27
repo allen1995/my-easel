@@ -1,0 +1,51 @@
+Easel — my-easel derivative work
+================================
+
+This repository is a MODIFIED derivative of the Easel project:
+
+    Upstream project : Easel
+    Upstream source  : https://github.com/ZJU-REAL/Easel
+    Upstream license : Apache License, Version 2.0 (see LICENSE in this repository)
+    Upstream authors : the Easel Authors / ZJU-REAL and contributors
+                       (attribution retained in README.md, including the
+                       contributor table and project links)
+
+Modifications Copyright 2026 allen1995 and contributors.
+Modifications are likewise licensed under the Apache License, Version 2.0.
+
+The upstream project did not distribute a NOTICE file at the time this
+derivative was created; this NOTICE is added by the derivative's maintainer
+to record that the work has been changed, as required by Apache-2.0 section 4(b).
+
+Summary of changes (see README.md, section
+"本仓库（my-easel）：个人改造版说明" for the full list):
+
+  * Added a DeepSeek Harness (DSH) adapter under easel/harnesses/ (headless
+    one-shot run projection, newline-delimited JSON events, exit-code semantics),
+    plus Windows launcher resolution for Electron-style shims.
+  * Added an ego-browser channel (skills/shared/scripts/ego_publish.py,
+    ego_accounts.py, ego_trends.py) for human-paced publishing and for reading
+    account identity from the user's own logged-in browser.
+  * Reworked the voice / TTS pipeline (voice_clone.py, multivoice.py, tts.py,
+    voice_library.py, references/voice-casting.md), including duration
+    alignment with ffmpeg atempo and a neutral TTS provider abstraction.
+  * Added per-channel publish-chain checks and an ego-browser check to
+    `easel doctor`, with an opt-in `--deep` mode.
+  * Added documentation under docs/ (visual lock, still-frame PSNR rules,
+    pre-flight checklist, grid/typography, cover production, publishing steps).
+  * Added a motion library under motion/ that indexes third-party animation
+    examples as reference cards, and UI kit / demo assets under kit/ (not
+    published in this repository).
+  * Added web UI changes (accounts page identity display driven by the
+    ego-browser channel; dashboard analytics auto-load).
+
+Files removed from, or never included in, this repository: local credentials
+(.env, cookies.json, credentials/), generated outputs (outputs/), local
+machine launchers containing absolute paths, and user-specific browser
+profiles.
+
+Trademarks and brand names of third parties remain the property of their
+respective owners. Third-party components vendored or referenced by this
+project keep their own licenses.
+
+This NOTICE must be preserved in redistributions of this derivative work.
